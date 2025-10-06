@@ -1,0 +1,84 @@
+---
+import CoordinateIcon from "@/assets/transforming-icon-1.svg";
+import GridIcon from "@/assets/transforming-icon-2.svg";
+import MunicipalIcon from "@/assets/transforming-icon-3.svg";
+import CarbonIcon from "@/assets/transforming-icon-4.svg";
+import EndLifeIcon from "@/assets/transforming-icon-5.svg";
+
+import { cn } from "@/lib/utils";
+
+const features = [
+  {
+    Icon: CoordinateIcon,
+    title: "Data Preparation",
+    description: "The foundation of AI's carbon footprint",
+  },
+  {
+    Icon: GridIcon,
+    title: "Model Training",
+    description: "Where major emissions accumulate",
+  },
+  {
+    Icon: MunicipalIcon,
+    title: "System Integration",
+    description: "Building AI into real-world applications",
+  },
+  {
+    Icon: CarbonIcon,
+    title: "Runtime Operations",
+    description: "Ongoing inference and processing costs",
+  },
+  {
+    Icon: EndLifeIcon,
+    title: "End-of-Life",
+    description: "Responsible decommissioning and transition",
+  },
+];
+---
+
+<section id="what-becomes-possible" class="py-12 md:py-18 lg:py-20">
+  <div class="container">
+    <div class="max-w-3xl">
+      <h1 class="text-2xl font-semibold md:text-3xl lg:text-4xl">
+        Understanding AI's Carbon Lifecycle
+      </h1>
+      <p class="mt-2 text-lg lg:text-xl">
+        <span class="font-bold">SCI for AI</span> measures emissions across every stage of AI development
+        and deployment, revealing optimization opportunities throughout the entire lifecycle.
+      </p>
+    </div>
+    <div
+      class="mt-8 grid grid-cols-1 items-stretch justify-start border-0 border-primary-light/50 md:mt-10 md:grid-cols-3 md:gap-6 lg:grid-cols-5 lg:gap-0 lg:border-l"
+    >
+      {
+        features.map((feature, index) => {
+          const Icon = feature.Icon;
+          const isFirst = index === 0;
+          const isSecond = index === 1;
+          const isThird = index === 2;
+          const isFourth = index === 3;
+          const isLast = index === features.length - 1;
+
+          return (
+            <div
+              class={cn(
+                "flex w-full flex-col items-start justify-start border-b border-primary-light/50 py-5 last:border-b-0 md:border-b-0 md:py-0",
+                isFirst && "lg:border-r lg:border-b-0 lg:px-6 lg:pb-0",
+                isSecond && "lg:border-r lg:border-b-0 lg:border-l-0 lg:px-6 lg:pb-0",
+                isThird && "lg:border-r lg:px-6 lg:pt-0",
+                isFourth && "lg:border-r lg:px-6 lg:pt-0",
+                isLast && "lg:pl-6"
+              )}
+            >
+              <div class="mb-2 md:mb-3">
+                <Icon class="h-8 w-auto" />
+              </div>
+              <h3 class="mb-2 text-lg font-semibold text-primary lg:text-xl">{feature.title}</h3>
+              <p class="text-sm lg:text-base">{feature.description}</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

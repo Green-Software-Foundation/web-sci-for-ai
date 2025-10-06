@@ -1,0 +1,120 @@
+---
+import GridIcon from "@/assets/grid-stability-icon.svg";
+import CO2Icon from "@/assets/co2-icon.svg";
+import CostIcon from "@/assets/cost-icon.svg";
+import HeatIcon from "@/assets/heat-icon.svg";
+import InfraIcon from "@/assets/infra-icon.svg";
+
+import FeatureBG from "@/assets/why-sci-feature-background.svg";
+
+const whyWDPCFeatures = [
+  {
+    icon: GridIcon,
+    description: `<span class="font-extrabold">Reduce operational costs</span> through improved computational efficiency and optimized cloud resource consumption`,
+  },
+  {
+    icon: CO2Icon,
+    description: `<span class="font-extrabold">Prepare for future</span> carbon pricing and regulatory requirements with ISO-compatible measurement standards`,
+  },
+  {
+    icon: CostIcon,
+    description: `<span class="font-extrabold">Gain competitive </span> advantage through transparent sustainability metrics for AI products and services`,
+  },
+  {
+    icon: HeatIcon,
+    description: `<span class="font-extrabold">Make informed trade-offs</span> between model performance and environmental impact with clear, actionable data`,
+  },
+  {
+    icon: InfraIcon,
+    description: `<span class="font-extrabold">Build stakeholder</span> trust through demonstrable commitment to responsible AI development`,
+  },
+];
+---
+
+<!-- Why SOFT Matters -->
+<section id="why-matters" class="py-12 md:py-16 lg:py-20">
+  <div class="container mx-auto max-w-3xl text-center">
+    <h1 class="mb-3 text-2xl font-semibold md:mb-4 md:text-3xl lg:text-4xl">
+      Why
+      <span class="font-bold text-primary">SCI for AI</span>
+      Matters
+    </h1>
+    <p class="text-xl">
+      As AI becomes ubiquitous across industries, its environmental footprint grows exponentially,
+      but measurement remains fragmented and inconsistent.
+    </p>
+  </div>
+</section>
+
+<!-- Industry Impact -->
+<section class="py-8 md:py-10 lg:py-12">
+  <div class="container">
+    <div class="grid grid-cols-1 gap-x-20 gap-y-12 md:gap-y-16 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h1 class="mb-2 text-2xl font-semibold text-primary md:text-3xl">Industry Impact</h1>
+        <p>
+          SCI for AI provides the first consensus-based, standardized approach to
+          measuring AI's environmental impact. This standardization drives innovation in efficient
+          AI architectures, influences procurement decisions, and helps organizations meet
+          sustainability commitments. By revealing the true carbon cost of AI development and
+          deployment, it enables meaningful comparisons between different systems and approaches,
+          transforming how organizations think about AI investments.
+        </p>
+      </div>
+      <div class="flex items-center justify-center">
+        <img src="/assets/why-sci-feat-1.svg" class="shrink-0 object-cover" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Business Benefits -->
+<section class="py-8 md:py-10 lg:py-12">
+  <div class="container">
+    <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2 lg:gap-x-20">
+      <div class="order-2 md:order-1">
+        <img src="/assets/why-sci-feat-2.svg" class="object-cover" />
+      </div>
+      <div class="order-1 md:order-2">
+        <h1 class="mb-3 text-2xl font-semibold text-primary md:mb-4 md:text-3xl">
+          Business Benefits
+        </h1>
+        <div class="grid grid-cols-1 gap-x-6 gap-y-8 py-2">
+          {
+            whyWDPCFeatures.map((feature) => (
+              <div class="flex items-start justify-start gap-3">
+                <div class="relative flex w-16 items-center justify-center p-3">
+                  <feature.icon class="relative h-8 w-auto" />
+                  <FeatureBG class="absolute inset-0 size-full" />
+                </div>
+                <p set:html={feature.description} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Environmental Impact -->
+<section class="py-8 md:py-10 lg:py-12">
+  <div class="container">
+    <div class="grid grid-cols-1 gap-x-20 gap-y-12 md:gap-y-16 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h1 class="mb-2 text-2xl font-semibold text-primary md:text-3xl">Environmental Impact</h1>
+        <p>
+          <span class="font-extrabold">SCI for AI</span> directly addresses the growing carbon footprint
+          of AI systems by providing metrics that incentivize real reductions rather than offsets. The
+          specification reveals hidden impacts in data preparation and training that often dwarf inference
+          costs, encouraging practices like model optimization, efficient architectures, and carbon-aware
+          computing. This comprehensive approach could significantly reduce AI-related emissions by enabling
+          informed choices about when, where, and how AI systems operate.
+        </p>
+      </div>
+      <div class="flex items-center justify-center">
+        <img src="/assets/why-sci-feat-3.svg" class="shrink-0 object-cover" />
+      </div>
+    </div>
+  </div>
+</section>

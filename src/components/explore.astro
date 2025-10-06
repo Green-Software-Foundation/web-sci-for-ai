@@ -1,0 +1,74 @@
+---
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import ExploreIcon1 from "@/assets/explore-feat-icon-1.svg";
+import ExploreIcon2 from "@/assets/explore-feat-icon-2.svg";
+import ExploreIcon3 from "@/assets/explore-feat-icon-3.svg";
+import ExploreIcon4 from "@/assets/explore-feat-icon-4.svg";
+
+const waysToGetInvolved = [
+  {
+    icon: ExploreIcon1,
+    url: "https://greensoftware.foundation/articles/sci-for-ai-workshop-report",
+    title: "SCI for AI Workshop Report",
+    description:
+      "Comprehensive insights from the foundational workshop, including methodology details and evaluation metrics",
+    buttonText: "Read Report",
+  },
+  {
+    icon: ExploreIcon2,
+    url: "https://sci.greensoftware.foundation/",
+    title: "Software Carbon Intensity (SCI) Specification",
+    description:
+      "Explore the parent specification that SCI for AI extends with AI-specific applications",
+    buttonText: "Read Specification",
+  },
+  {
+    icon: ExploreIcon3,
+    url: "https://patterns.greensoftware.foundation/catalog/ai",
+    title: "Green Software Patterns for AI",
+    description: "Discover proven patterns for reducing AI carbon emissions in your applications",
+    buttonText: "Read Guide",
+  },
+  {
+    icon: ExploreIcon4,
+    url: "https://directory.greensoftware.foundation/projects/software-carbon-intensity-for-artificial-intelligence/",
+    title: "Project Directory",
+    description: "Connect with the working group and access all project resources in one place",
+    buttonText: "Read Directory",
+  },
+];
+---
+
+<section id="resources" class="py-12 md:py-18 lg:py-20">
+  <div class="relative container">
+    <div class="max-w-3xl">
+      <h2 class="mb-2 text-2xl font-semibold md:text-3xl lg:text-4xl">Explore Further</h2>
+      <p>Deep dive into SCI for AI methodology and related resources</p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-3 md:mt-8 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
+      {
+        waysToGetInvolved.map((way, index) => (
+          <Card className="flex size-full flex-col items-center justify-between p-4">
+            <div>
+              <way.icon class="h-8 w-auto" />
+              <div class="my-3 border border-primary-lighter/20 md:my-4" />
+              <h2 class="mb-2 text-xl font-bold text-primary">{way.title}</h2>
+              <p>{way.description}</p>
+            </div>
+            <div class="mt-6 flex w-full items-start justify-start">
+              <a href={way.url} class="w-full">
+                <Button className="w-full">{way.buttonText}</Button>
+              </a>
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+    <img
+      class="absolute -top-[1%] right-[1.5%] hidden px-[5%] lg:block"
+      src="/assets/explore-decor.svg"
+    />
+  </div>
+</section>

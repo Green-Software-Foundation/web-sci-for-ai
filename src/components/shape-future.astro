@@ -1,0 +1,68 @@
+---
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import ShapeIcon1 from "@/assets/shape-icon-1.svg";
+import ShapeIcon2 from "@/assets/shape-icon-2.svg";
+import ShapeIcon3 from "@/assets/shape-icon-3.svg";
+
+const waysToGetInvolved = [
+  {
+    icon: ShapeIcon1,
+    url: "https://github.com/Green-Software-Foundation/sci-ai",
+    title: "Provide Feedback",
+    description: "Review the specification and share your insights via GitHub issues",
+    buttonText: "Share Feedback",
+  },
+  {
+    icon: ShapeIcon2,
+    url: "https://directory.greensoftware.foundation/projects/software-carbon-intensity-for-artificial-intelligence/",
+    title: "Submit a Case Study",
+    description: "Share how your organization measures AI carbon emissions",
+    buttonText: "Share Your Story",
+  },
+  {
+    icon: ShapeIcon3,
+    url: "https://github.com/Green-Software-Foundation/sci-ai",
+    title: "Track Development",
+    description: "Follow specification progress and contribute to discussions on GitHub",
+    buttonText: "View Repository",
+  },
+];
+---
+
+<section id="join-movement" class="py-12 md:py-18 lg:py-20">
+  <div class="relative container">
+    <div class="max-w-3xl">
+      <h2 class="mb-2 text-2xl font-semibold md:text-3xl lg:text-4xl">
+        Shape the Future of Sustainable AI
+      </h2>
+      <p>Your expertise and experience can help refine this transformative standard</p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-3 md:mt-8 md:grid-cols-3 md:gap-4">
+      {
+        waysToGetInvolved.map((way, index) => (
+          <Card className="flex size-full flex-col items-center justify-between p-4">
+            <div>
+              <way.icon class="h-8 w-auto" />
+              <div class="my-3 border border-primary-lighter/20 md:my-4" />
+              <h2 class="mb-2 text-xl font-bold text-primary">{way.title}</h2>
+              <p>{way.description}</p>
+            </div>
+            <div class="mt-6 flex w-full items-start justify-start">
+              <a href={way.url} class="w-full">
+                <Button variant="outline" className="w-full">
+                  {way.buttonText}
+                </Button>
+              </a>
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+    <img
+      class="absolute -top-[1%] right-[1.5%] hidden px-[5%] lg:block"
+      src="/assets/shape-decor.svg"
+    />
+  </div>
+</section>
