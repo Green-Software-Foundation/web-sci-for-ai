@@ -34,7 +34,7 @@ const footerSections = [
     title: "Get Involved",
     links: [
       {
-        href: "https://github.com/Green-Software-Foundation/sci-ai",
+        href: "https://github.com/Green-Software-Foundation/sci-ai/issues/new?template=Consistency_and_IPR_Review.yaml",
         text: "Provide Feedback",
       },
       {
@@ -135,6 +135,8 @@ const footerSections = [
                         href={social.href}
                         class="text-white/50 transition-colors hover:text-accent"
                         aria-label={social.label}
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
                         {social.icon === "linkedin" && <LinkedInIcon class="text-accent" />}
                         {social.icon === "github" && <GitHubIcon class="text-accent" />}
@@ -147,7 +149,14 @@ const footerSections = [
                 </>
               ) : (
                 section.links?.map((link) => (
-                  <a href={link.href} class="text-xs text-white/50">
+                  <a
+                    href={link.href}
+                    class="text-xs text-white/50"
+                    {...(link.href.startsWith('http') && {
+                      target: '_blank',
+                      rel: 'noopener noreferrer'
+                    })}
+                  >
                     {link.text}
                   </a>
                 ))

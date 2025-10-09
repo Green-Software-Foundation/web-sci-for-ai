@@ -5,49 +5,51 @@ import CheckIcon from "@/assets/check-icon.svg";
 
 const timelineItems = [
   {
-    date: "Nov 2025",
-    description: `Vision Defined`,
+    date: "Proposal",
+    description: `<strong>Vision Defined</strong>`,
     icon: CheckIcon,
-    start: "2025-11-01",
-    end: "2025-12-31",
-  },
-  {
-    date: "Current",
-    description: `Building Foundation`,
-    start: "2025-09-01",
-    end: "2025-10-30",
+    start: "2025-01-01",
+    end: "2025-03-31",
   },
   {
     date: "Q2 2025",
-    description: `Community Shaping`,
-    start: "2025-11-01",
-    end: "2025-12-31",
+    description: `Pre-Draft <br /> <strong>Building Foundation</strong>`,
+    icon: CheckIcon,
+    start: "2025-04-01",
+    end: "2025-06-30",
   },
   {
     date: "Q3 2025",
-    description: `Finalizing Excellence`,
-    start: "2026-01-01",
-    end: "2026-03-31",
+    description: `Draft <br /> <strong>Community Shaping</strong>`,
+    icon: CheckIcon,
+    start: "2025-07-01",
+    end: "2025-09-30",
+  },
+  {
+    date: "Current",
+    description: `Consistency Review <br /> <strong>Finalizing Excellence</strong>`,
+    start: "2025-10-01",
+    end: "2025-12-31",
   },
   {
     date: "Q4 2025",
-    description: `Ready for Impact`,
-    start: "2026-04-01",
+    description: `WG Final Approval <br /> <strong>Ready for Impact</strong>`,
+    start: "2025-10-01",
+    end: "2025-12-31",
+  },
+
+  {
+    date: "2026",
+    description: `SC Ratification <br /> <strong>Officially Endorsed</strong>`,
+    start: "2026-01-01",
     end: "2026-06-30",
   },
 
   {
     date: "2026",
-    description: `Officially Endorsed`,
+    description: `Publication <br /> <strong>Enabling Sustainable AI</strong>`,
     start: "2026-07-01",
-    end: "2026-09-30",
-  },
-
-  {
-    date: "2026",
-    description: `Enabling Sustainable AI`,
-    start: "2026-10-01",
-    end: "2026-12-30",
+    end: "2026-12-31",
   },
 ];
 ---
@@ -67,15 +69,15 @@ const timelineItems = [
       <TimelineTrack
         client:load
         count={timelineItems.length}
-        activeIndex={1}
+        activeIndex={3}
         segments={[
-          { start: "2025-11-01", end: "2025-12-31" },
-          { start: "2025-09-01", end: "2025-10-31" },
-          { start: "2025-11-01", end: "2025-12-31" },
-          { start: "2026-01-01", end: "2026-03-31" },
-          { start: "2026-04-01", end: "2026-06-30" },
-          { start: "2026-07-01", end: "2026-09-30" },
-          { start: "2026-10-01", end: "2026-12-30" },
+          { start: "2025-01-01", end: "2025-03-31" },
+          { start: "2025-04-01", end: "2025-06-30" },
+          { start: "2025-07-01", end: "2025-09-30" },
+          { start: "2025-10-01", end: "2025-12-31" },
+          { start: "2025-10-01", end: "2025-12-31" },
+          { start: "2026-01-01", end: "2026-06-30" },
+          { start: "2026-07-01", end: "2026-12-31" },
         ]}
       />
       <ol class="grid grid-cols-1 gap-6 md:grid-cols-7 md:gap-4 lg:gap-6">
@@ -91,7 +93,7 @@ const timelineItems = [
                   class={clsx(
                     "relative z-10 flex size-8 items-center justify-center rounded-full bg-accent-lighter text-white",
                     {
-                      "bg-primary": index === 0 || index === 1,
+                      "bg-primary": index === 0 || index === 1 || index === 2 || index === 3,
                     }
                   )}
                 >

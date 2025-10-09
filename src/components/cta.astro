@@ -15,7 +15,7 @@ const waysToGetInvolved = [
   },
   {
     icon: ShapeIcon2,
-    url: "https://github.com/Green-Software-Foundation/sci-ai",
+    url: "https://github.com/Green-Software-Foundation/sci-ai/issues/new?template=Consistency_and_IPR_Review.yaml",
     title: "Share Your Feedback",
     description: "Help refine the specification with your insights",
     buttonText: "Provide Feedback",
@@ -59,7 +59,14 @@ const waysToGetInvolved = [
                 <p>{way.description}</p>
               </div>
               <div class="mt-6 flex w-full items-start justify-start">
-                <a href={way.url} class="w-full">
+                <a
+                  href={way.url}
+                  class="w-full"
+                  {...(way.url.startsWith('http') && {
+                    target: '_blank',
+                    rel: 'noopener noreferrer'
+                  })}
+                >
                   {way.buttonText === "Coming soon" ? (
                     <Button variant="outline" className="w-full" disabled>
                       {way.buttonText}
