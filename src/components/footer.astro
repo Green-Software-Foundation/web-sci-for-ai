@@ -1,6 +1,7 @@
 ---
 import LinkedInIcon from "@/assets/linkedin-icon.svg";
 import GitHubIcon from "@/assets/github-icon-footer.svg";
+import EmailIcon from "@/assets/email-icon.svg";
 
 const year = new Date().getFullYear();
 
@@ -9,62 +10,29 @@ const footerSections = [
     title: "Project",
     links: [
       {
-        href: "#overview",
-        text: "Overview",
-      },
-      {
-        href: "#why-matters",
-        text: "Why It Matters",
-      },
-      {
-        href: "#what-becomes-possible",
-        text: "AI Lifecycle",
-      },
-      {
-        href: "#resources",
-        text: "Resources",
-      },
-      {
-        href: "#directory",
-        text: "Directory",
-      },
-    ],
-  },
-  {
-    title: "Get Involved",
-    links: [
-      {
-        href: "https://github.com/Green-Software-Foundation/sci-ai/issues/new?template=Consistency_and_IPR_Review.yaml",
-        text: "Provide Feedback",
+        href: "https://github.com/Green-Software-Foundation/sci-ai/blob/dev/SPEC.md",
+        text: "Explore the Specification",
       },
       {
         href: "https://directory.greensoftware.foundation/projects/software-carbon-intensity-for-artificial-intelligence/",
-        text: "Submit Case Study",
-      },
-      {
-        href: "https://github.com/Green-Software-Foundation/sci-ai",
-        text: "Track on GitHub",
+        text: "Visit the Directory",
       },
     ],
   },
   {
-    title: "GSF Info",
+    title: "About the GSF",
     links: [
       {
-        href: "https://greensoftware.foundation/about",
-        text: "About",
-      },
-      {
-        href: "https://greensoftware.foundation/membership",
-        text: "Membership",
+        href: "https://greensoftware.foundation/manifesto",
+        text: "Our Mission",
       },
       {
         href: "https://greensoftware.foundation/projects",
-        text: "Projects",
+        text: "All Projects",
       },
       {
-        href: "https://greensoftware.foundation/news",
-        text: "News",
+        href: "https://greensoftware.foundation/articles",
+        text: "Blog",
       },
     ],
   },
@@ -72,16 +40,16 @@ const footerSections = [
     title: "Legal",
     links: [
       {
-        href: "https://greensoftware.foundation/policy/terms",
+        href: "https://greensoftware.foundation/policy/privacy",
         text: "Privacy Policy",
       },
       {
         href: "https://greensoftware.foundation/policy/terms",
-        text: "Terms of Use",
+        text: "Terms & Conditions",
       },
       {
-        href: "#",
-        text: "License: Creative Commons",
+        href: "https://creativecommons.org/licenses/by/4.0/",
+        text: "Licence: Creative Commons",
       },
     ],
   },
@@ -90,17 +58,21 @@ const footerSections = [
     type: "contact",
     socialLinks: [
       {
+        href: "https://www.linkedin.com/company/green-software-foundation/",
+        icon: "linkedin",
+        label: "LinkedIn",
+      },
+      {
         href: "https://github.com/Green-Software-Foundation",
         icon: "github",
         label: "GitHub",
       },
       {
-        href: "https://www.linkedin.com/company/green-software-foundation/",
-        icon: "linkedin",
-        label: "LinkedIn",
+        href: "mailto:help@greensoftware.foundation",
+        icon: "email",
+        label: "Email",
       },
     ],
-    email: "workload-dynamic-power-cooling@greensoftware.foundation",
   },
 ];
 ---
@@ -108,53 +80,48 @@ const footerSections = [
 <footer class="bg-primary-darker">
   <div class="container">
     <div
-      class="grid grid-cols-1 py-12 md:py-18 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr] lg:gap-16 lg:py-20"
+      class="grid grid-cols-1 py-12 md:py-18 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] lg:gap-16 lg:py-20"
     >
       <div class="flex w-full flex-col gap-4">
         <img src="/assets/footer-logo.svg" class="w-20" />
         <p class="pt-4 text-xs font-normal text-white/50">
-          Copyright © {year} Green Software Foundation. All rights reserved. <br /><br /> Ready to implement
-          SCI for AI? Comprehensive courses coming soon →
+          Copyright © {year} Green Software Foundation. All rights reserved.
         </p>
       </div>
 
       {
         footerSections.map((section) => (
           <div class="mt-8 flex flex-col gap-4 lg:mt-0">
-            <h1 class="relative text-xs font-bold tracking-[3px] text-accent lg:mb-4">
+            <h1 class="relative text-xs font-bold text-accent lg:mb-4">
               {section.title}
               <span class="hidden lg:absolute lg:-bottom-2 lg:left-0 lg:flex lg:h-1 lg:w-6 lg:bg-accent" />
             </h1>
 
             <div class="flex flex-col gap-4">
               {section.type === "contact" ? (
-                <>
-                  <div class="flex gap-4">
-                    {section.socialLinks.map((social) => (
-                      <a
-                        href={social.href}
-                        class="text-white/50 transition-colors hover:text-accent"
-                        aria-label={social.label}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {social.icon === "linkedin" && <LinkedInIcon class="text-accent" />}
-                        {social.icon === "github" && <GitHubIcon class="text-accent" />}
-                      </a>
-                    ))}
-                  </div>
-                  <a href={`mailto:${section.email}`} class="text-xs text-white/50 underline">
-                    {section.email}
-                  </a>
-                </>
+                <div class="flex gap-4">
+                  {section.socialLinks.map((social) => (
+                    <a
+                      href={social.href}
+                      class="text-white/50 transition-colors hover:text-accent"
+                      aria-label={social.label}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {social.icon === "linkedin" && <LinkedInIcon class="size-6 text-accent" />}
+                      {social.icon === "github" && <GitHubIcon class="size-6 text-accent" />}
+                      {social.icon === "email" && <EmailIcon class="size-6 text-accent" />}
+                    </a>
+                  ))}
+                </div>
               ) : (
                 section.links?.map((link) => (
                   <a
                     href={link.href}
                     class="text-xs text-white/50"
-                    {...(link.href.startsWith('http') && {
-                      target: '_blank',
-                      rel: 'noopener noreferrer'
+                    {...(link.href.startsWith("http") && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
                     })}
                   >
                     {link.text}

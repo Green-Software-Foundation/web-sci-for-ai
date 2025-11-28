@@ -5,51 +5,44 @@ import CheckIcon from "@/assets/check-icon.svg";
 
 const timelineItems = [
   {
-    date: "Proposal",
-    description: `<strong>Vision Defined</strong>`,
+    date: "Q4 2024",
+    description: "Proposal",
     icon: CheckIcon,
-    start: "2025-01-01",
-    end: "2025-03-31",
+    start: "2024-10-01",
+    end: "2024-12-31",
   },
   {
     date: "Q2 2025",
-    description: `Pre-Draft <br /> <strong>Building Foundation</strong>`,
+    description: "Pre-Draft",
     icon: CheckIcon,
     start: "2025-04-01",
     end: "2025-06-30",
   },
   {
     date: "Q3 2025",
-    description: `Draft <br /> <strong>Community Shaping</strong>`,
+    description: "Draft",
     icon: CheckIcon,
     start: "2025-07-01",
     end: "2025-09-30",
   },
   {
-    date: "Current",
-    description: `Consistency Review <br /> <strong>Finalizing Excellence</strong>`,
-    start: "2025-10-01",
-    end: "2025-12-31",
-  },
-  {
     date: "Q4 2025",
-    description: `WG Final Approval <br /> <strong>Ready for Impact</strong>`,
+    description: "Consistency Review & SC Ratification",
+    icon: CheckIcon,
     start: "2025-10-01",
     end: "2025-12-31",
   },
-
   {
-    date: "2026",
-    description: `SC Ratification <br /> <strong>Officially Endorsed</strong>`,
+    date: "Q1 2026",
+    description: "Publication & ISO-readiness approval",
     start: "2026-01-01",
-    end: "2026-06-30",
+    end: "2026-03-31",
   },
-
   {
-    date: "2026",
-    description: `Publication <br /> <strong>Enabling Sustainable AI</strong>`,
-    start: "2026-07-01",
-    end: "2026-12-31",
+    date: "Q2 2026",
+    description: "ISO Submission",
+    start: "2026-04-01",
+    end: "2026-06-30",
   },
 ];
 ---
@@ -58,12 +51,8 @@ const timelineItems = [
   <div class="container">
     <div class="mx-auto max-w-3xl">
       <h2 class="text-center text-2xl font-semibold md:text-3xl lg:text-4xl">
-        Journey to Transformation
+        Development Timeline
       </h2>
-      <p class="mt-3 text-center text-lg md:mt-4 md:text-xl">
-        Current focus: The specification is actively developing, and experts, operators, and
-        sustainability practitioners are invited to refine and validate it.
-      </p>
     </div>
     <div class="relative mt-12 md:mt-18 lg:mt-20">
       <TimelineTrack
@@ -71,30 +60,26 @@ const timelineItems = [
         count={timelineItems.length}
         activeIndex={3}
         segments={[
-          { start: "2025-01-01", end: "2025-03-31" },
+          { start: "2024-10-01", end: "2024-12-31" },
           { start: "2025-04-01", end: "2025-06-30" },
           { start: "2025-07-01", end: "2025-09-30" },
           { start: "2025-10-01", end: "2025-12-31" },
-          { start: "2025-10-01", end: "2025-12-31" },
-          { start: "2026-01-01", end: "2026-06-30" },
-          { start: "2026-07-01", end: "2026-12-31" },
+          { start: "2026-01-01", end: "2026-03-31" },
+          { start: "2026-04-01", end: "2026-06-30" },
         ]}
       />
-      <ol class="grid grid-cols-1 gap-6 md:grid-cols-7 md:gap-4 lg:gap-6">
+      <ol class="grid grid-cols-1 gap-6 md:grid-cols-6 md:gap-4 lg:gap-6">
         {
           timelineItems.map((item, index) => (
             <li class="relative flex flex-col items-center gap-3 text-center md:gap-4">
               <div class="relative">
-                {item.date === "Current" && (
-                  <span class="absolute -inset-2 inline-block animate-ping rounded-full bg-primary/40" />
-                )}
                 <div
                   data-timeline-dot
                   class={clsx(
                     "relative z-10 flex size-8 items-center justify-center rounded-full bg-accent-lighter text-white",
                     {
-                      "bg-primary": index === 0 || index === 1 || index === 2 || index === 3,
-                    }
+                      "bg-primary": index <= 3,
+                    },
                   )}
                 >
                   {item.icon && <item.icon />}

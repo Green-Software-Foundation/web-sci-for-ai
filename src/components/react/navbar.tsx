@@ -13,7 +13,7 @@ const NavigationComponent = () => {
   const navigationItems = [
     { href: "#overview", label: "Overview" },
     { href: "#why-matters", label: "Why SCI for AI Matters" },
-    { href: "#what-becomes-possible", label: "AI Lifecycle Impact" },
+    { href: "#what-becomes-possible", label: "AI Lifecycle" },
     { href: "#get-involved", label: "Get Involved" },
     { href: "#resources", label: "Resources" },
     { href: "#directory", label: "Directory" },

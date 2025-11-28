@@ -8,34 +8,19 @@ import ExploreIcon4 from "@/assets/explore-feat-icon-4.svg";
 
 const waysToGetInvolved = [
   {
-    icon: ExploreIcon1,
-    url: "https://greensoftware.foundation/articles/sci-for-ai-workshop-report",
-    title: "SCI for AI Workshop Report",
-    description:
-      "Comprehensive insights from the foundational workshop, including methodology details and evaluation metrics",
-    buttonText: "Read Report",
-  },
-  {
     icon: ExploreIcon2,
     url: "https://sci.greensoftware.foundation/",
     title: "Software Carbon Intensity (SCI) Specification",
     description:
       "Explore the parent specification that SCI for AI extends with AI-specific applications",
-    buttonText: "Read Specification",
+    buttonText: "Read the Specification",
   },
   {
     icon: ExploreIcon3,
     url: "https://patterns.greensoftware.foundation/catalog/ai",
     title: "Green Software Patterns for AI",
     description: "Discover proven patterns for reducing AI carbon emissions in your applications",
-    buttonText: "Read Guide",
-  },
-  {
-    icon: ExploreIcon4,
-    url: "https://directory.greensoftware.foundation/projects/software-carbon-intensity-for-artificial-intelligence/",
-    title: "Project Directory",
-    description: "Connect with the working group and access all project resources in one place",
-    buttonText: "Read Directory",
+    buttonText: "Read the Guide",
   },
 ];
 ---
@@ -47,7 +32,7 @@ const waysToGetInvolved = [
       <p>Deep dive into SCI for AI methodology and related resources</p>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-3 md:mt-8 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
+    <div class="mt-6 grid grid-cols-1 gap-3 md:mt-8 md:grid-cols-2 md:gap-4">
       {
         waysToGetInvolved.map((way, index) => (
           <Card className="flex size-full flex-col items-center justify-between p-4">
